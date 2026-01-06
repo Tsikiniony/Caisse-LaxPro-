@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestion des Catégories</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1e40af;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --danger-hover: #991b1b;
+    }
+    * { box-sizing: border-box; font-family: "Inter", system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .container { max-width: 1100px; margin: auto; padding: 24px; display: grid; gap: 24px; }
+    h1 { margin: 0; font-weight: 600; font-size: 1.6rem; }
+    .card { background: var(--card); border-radius: 12px; padding: 16px; box-shadow: 0 10px 25px rgba(0,0,0,.05); border: 1px solid var(--border); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input, button { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: .95rem; }
+    input:focus { outline: none; border-color: var(--primary); }
+    button { background: var(--primary); color: #fff; border: none; cursor: pointer; transition: background .2s ease; }
+    button:hover { background: var(--primary-hover); }
+    .list { display: grid; gap: 12px; }
+    .list-item { display: flex; align-items: center; justify-content: space-between; padding: 12px; background: var(--card); border-radius: 10px; border: 1px solid var(--border); }
+    .list-item button { background: var(--danger); font-size: .85rem; padding: 6px 10px; }
+    .list-item button:hover { background: var(--danger-hover); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Catégories</h1>
+    <form id="create-form" class="card" autocomplete="off">
+      <div class="row">
+        <input type="text" id="nom" placeholder="Nom de la catégorie" required />
+        <button type="submit">Ajouter</button>
+      </div>
+    </form>
+    <div id="list" class="list"></div>
+  </div>
+  <script src="/js/categorie.js"></script>
+</body>
+</html>

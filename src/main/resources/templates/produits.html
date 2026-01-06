@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestion des Produits</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1e40af;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --danger-hover: #991b1b;
+    }
+    * { box-sizing: border-box; font-family: "Inter", system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .container { max-width: 1100px; margin: auto; padding: 24px; display: grid; gap: 24px; }
+    h1 { margin: 0; font-weight: 600; font-size: 1.6rem; }
+    .card { background: var(--card); border-radius: 12px; padding: 16px; box-shadow: 0 10px 25px rgba(0,0,0,.05); border: 1px solid var(--border); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input, select, button { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: .95rem; }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+    button { background: var(--primary); color: #fff; border: none; cursor: pointer; transition: background .2s ease; }
+    button:hover { background: var(--primary-hover); }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; padding: 10px; font-size: .85rem; color: var(--muted); border-bottom: 1px solid var(--border); }
+    td { padding: 10px; border-bottom: 1px solid var(--border); font-size: .95rem; }
+    tr:hover td { background: #f9fafb; }
+    .actions button { background: var(--danger); font-size: .85rem; padding: 6px 10px; }
+    .actions button:hover { background: var(--danger-hover); }
+    /* Distinct button styles for actions in table */
+    td button.save { background: var(--primary) !important; color: #fff; }
+    td button.save:hover { background: var(--primary-hover) !important; }
+    td button.delete { background: var(--danger) !important; color: #fff; }
+    td button.delete:hover { background: var(--danger-hover) !important; }
+    /* Inline loading spinner */
+    .spinner { display:inline-block; width:16px; height:16px; border:2px solid var(--border); border-top-color: var(--primary); border-radius:50%; animation: spin .6s linear infinite; margin-right:8px; visibility: hidden; }
+    .spinner.show { visibility: visible; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    /* Toast notification */
+    #toast-root { position: fixed; top: 16px; right: 16px; z-index: 1000; display: grid; gap: 8px; }
+    .toast { background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 10px 14px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,.08); opacity: 0; transform: translateY(-6px); transition: opacity .2s ease, transform .2s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Produits</h1>
+    <form id="create-produit" class="card" autocomplete="off">
+      <div class="row">
+        <input type="text" id="p_nom" placeholder="Nom du produit" required />
+        <input type="number" id="p_prix" placeholder="Prix" min="0" step="0.01" required />
+        <select id="p_cat" required></select>
+        <input type="number" id="p_qinit" placeholder="Stock initial" min="0" step="1" />
+        <button type="submit">Ajouter</button>
+      </div>
+    </form>
+    <table id="ptable" class="card">
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Catégorie</th>
+          <th>Prix</th>
+          <th>Stock initial</th>
+          <th>Stock dispo</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="ptable-body"></tbody>
+    </table>
+  </div>
+  <div id="toast-root"></div>
+  <script src="/js/produit.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nouvelle Commande</title>
+  <!-- 👉 STYLE IDENTIQUE (inchangé) -->
+</head>
+<style> :root { --bg: #f4f6f9; --card: #ffffff; --primary: #2563eb; --primary-hover: #1e40af; --text: #1f2937; --muted: #6b7280; --border: #e5e7eb; --success: #16a34a; } * { box-sizing: border-box; font-family: "Inter", system-ui, sans-serif; } body { margin: 0; background: var(--bg); color: var(--text); } .container { max-width: 1100px; margin: auto; padding: 24px; display: grid; gap: 24px; } h1, h2 { margin: 0; font-weight: 600; } h1 { font-size: 1.6rem; } h2 { font-size: 1.2rem; color: var(--muted); } /* Cards */ .card { background: var(--card); border-radius: 12px; padding: 16px; box-shadow: 0 10px 25px rgba(0,0,0,.05); border: 1px solid var(--border); } /* Form */ .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; } input, select, button { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: .95rem; } input[readonly] { background: #f9fafb; color: var(--muted); } input:focus, select:focus { outline: none; border-color: var(--primary); } button { background: var(--primary); color: #fff; border: none; cursor: pointer; transition: background .2s ease; } button:hover { background: var(--primary-hover); } label { font-size: .85rem; color: var(--muted); } /* Table */ table { width: 100%; border-collapse: collapse; } th { text-align: left; padding: 10px; font-size: .85rem; color: var(--muted); border-bottom: 1px solid var(--border); } td { padding: 10px; border-bottom: 1px solid var(--border); font-size: .95rem; } tr:hover td { background: #f9fafb; } /* Status */ .status { padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 600; display: inline-block; } /* VALIDEE → VERT */ .status-validee { background: #dcfce7; /* vert clair */ color: #166534; /* vert foncé */ } /* EN_ATTENTE → JAUNE */ .status-attente { background: #fef9c3; /* jaune clair */ color: #854d0e; /* jaune foncé */ animation: blink 1.5s infinite ease-in-out; } @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } } .total-preview { font-size: 1rem; font-weight: 600; color: var(--success); } /* Modal */ #cmd-new-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; z-index: 50; } #cmd-new-modal > div { background: var(--card); border-radius: 14px; padding: 20px; width: 100%; max-width: 640px; box-shadow: 0 25px 50px rgba(0,0,0,.2); animation: pop .25s ease; } @keyframes pop { from { transform: scale(.95); opacity: 0; } to { transform: scale(1); opacity: 1; } } #cmd-new-close { background: transparent; color: var(--muted); border: none; font-size: .9rem; } #cmd-new-close:hover { color: var(--text); } .summary div { font-size: .95rem; } /* New Form Layout */ .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; align-items: end; } .form-group { display: flex; flex-direction: column; gap: 6px; } .form-total { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font-size: 1.1rem; padding-bottom: 10px; } .form-actions { grid-column: -1; /* Pushes the button to the end */ } .form-actions button { width: 100%; } /* Mobile Responsiveness */ @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; /* Stack everything in a single column */ } .form-actions { grid-column: auto; /* Reset column span for mobile */ } h1, .container { padding: 16px; } }
+
+/* Small phones: enforce readable sizes and prevent iOS zoom */
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  input, select, button { font-size: 16px; }
+  h1 { font-size: 1.3rem; }
+  h2 { font-size: 1.05rem; }
+  th, td { font-size: 0.95rem; }
+}
+</style>
+<body>
+
+<div class="container">
+
+  <h1>Nouvelle commande</h1>
+
+  <!-- ================= PRODUIT (AJOUT PANIER SEULEMENT) ================= -->
+  <div class="card">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Produit</label>
+        <select id="cmd_prod"></select>
+      </div>
+
+      <div class="form-group">
+        <label>Quantité</label>
+        <input type="number" id="cmd_qty" min="1">
+      </div>
+
+      <div class="form-group">
+        <label>Disponible</label>
+        <input type="number" id="cmd_dispo" readonly>
+      </div>
+
+      <div class="form-total">
+        <strong>Total ligne :</strong>
+        <span id="cmd_total_preview" class="total-preview">0</span>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="cmd_add_line">+ Ajouter au panier</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PANIER ================= -->
+  <form id="cmd-form" class="card" style="margin-top:12px">
+
+    <h2>Panier</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Prix</th>
+          <th>Qté</th>
+          <th>Total ligne</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="cart-body"></tbody>
+    </table>
+
+    <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:10px">
+      <strong>Total commande :</strong>
+      <span id="cart-total" class="total-preview">0</span>
+    </div>
+
+    <!-- 🔥 MONTANT PAYÉ ICI -->
+    <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:12px; align-items:center">
+      <input type="number" id="cmd_paid" placeholder="Montant payé" min="0">
+      <button type="submit">Envoyer la commande</button>
+    </div>
+
+  </form>
+
+  <!-- ================= COMMANDES ================= -->
+  <h2 style="display:flex; align-items:center; gap:12px">
+    Mes commandes récentes
+    <span style="margin-left:auto; display:flex; gap:8px">
+      <input id="cmd-new-search" type="number" placeholder="Recherche ID">
+      <select id="cmd-new-sort">
+        <option value="desc">Décroissant</option>
+        <option value="asc">Croissant</option>
+      </select>
+    </span>
+  </h2>
+
+  <table class="card">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Date</th>
+        <th>Statut</th>
+        <th>Détails</th>
+      </tr>
+    </thead>
+    <tbody id="cmd-new-table"></tbody>
+  </table>
+
+</div>
+
+<!-- MODAL DETAILS -->
+<div id="cmd-new-modal">
+  <div>
+    <div style="display:flex; justify-content:space-between">
+      <h2>Commande <span id="cmd-new-meta-id"></span></h2>
+      <button id="cmd-new-close">Fermer</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Prix</th>
+          <th>Qté</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="cmd-new-detail-body"></tbody>
+    </table>
+
+    <div class="summary">
+      <div>Total : <span id="cmd-new-total"></span></div>
+      <div>Payé : <span id="cmd-new-paid"></span></div>
+      <div>Rendu : <span id="cmd-new-change"></span></div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/commande_new.js"></script>
+</body>
+</html>

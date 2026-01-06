@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statistiques des Ventes</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #16a34a;
+      --warning: #f59e0b;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: "Inter", system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .container { max-width: 1200px; margin: auto; padding: 24px; display: grid; gap: 24px; }
+    h1 { margin: 0; font-weight: 600; font-size: 1.6rem; }
+    .card { background: var(--card); border-radius: 12px; padding: 16px; box-shadow: 0 10px 25px rgba(0,0,0,.05); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; padding: 10px; font-size: .85rem; color: var(--muted); border-bottom: 1px solid var(--border); }
+    td { padding: 10px; border-bottom: 1px solid var(--border); font-size: .95rem; }
+    tr:hover td { background: #f9fafb; }
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .summary-card { padding: 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); }
+    .summary-card h2 { font-size: 1rem; color: var(--muted); margin: 0 0 8px; }
+    .summary-card .value { font-size: 1.8rem; font-weight: 700; }
+    .value.positive { color: var(--success); }
+    .value.negative { color: var(--danger); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Statistiques des Ventes</h1>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <h2>Chiffre d'affaires total</h2>
+        <div id="total-ca" class="value">0</div>
+      </div>
+      <div class="summary-card">
+        <h2>Valeur du stock initial</h2>
+        <div id="total-stock-value" class="value">0</div>
+      </div>
+      <div class="summary-card">
+        <h2>Différence (CA - Stock)</h2>
+        <div id="total-diff" class="value">0</div>
+      </div>
+    </div>
+
+    <table class="card">
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Valeur stock initial</th>
+          <th>Ventes réalisées (CA)</th>
+          <th>Différence</th>
+        </tr>
+      </thead>
+      <tbody id="stats-table-body"></tbody>
+    </table>
+  </div>
+  <script src="/js/stats.js"></script>
+</body>
+</html>
